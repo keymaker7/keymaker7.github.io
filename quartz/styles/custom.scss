@@ -21,12 +21,32 @@
       font-size: 0.95rem;
     }
   }
+}
 
-  /* 탐색기 본문 영역 — 사이드바 거의 가득 차게 */
-  #explorer-content {
-    max-height: 85vh;
+/* 모바일 서랍 외에는 왼쪽 사이드바 전체를 함께 스크롤 */
+@media (width > 800px) {
+  .sidebar.left {
     overflow-y: auto;
-    padding-right: 4px;
+    overscroll-behavior: contain;
+    scrollbar-width: thin;
+    scrollbar-color: var(--lightgray) transparent;
+
+    > * {
+      flex-shrink: 0;
+    }
+
+    .profile-image {
+      width: auto;
+      max-width: min(100%, 280px);
+      max-height: 40vh;
+    }
+
+    .explorer:not(.collapsed),
+    .explorer-content,
+    .explorer-ul {
+      max-height: none;
+      overflow: visible;
+    }
   }
 }
 
