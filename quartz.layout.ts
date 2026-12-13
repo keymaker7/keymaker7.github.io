@@ -1,11 +1,18 @@
 import { PageLayout, SharedLayout } from "./quartz/cfg"
 import * as Component from "./quartz/components"
+import type { QuartzComponent } from "./quartz/components/types"
+
+const exceptHome = (component: QuartzComponent) =>
+  Component.ConditionalRender({
+    component,
+    condition: ({ fileData }) => fileData.slug !== "index",
+  })
 
 // components shared across all pages
 export const sharedPageComponents: SharedLayout = {
   head: Component.Head(),
   header: [],
-  afterBody: [],
+  afterBody: [Component.HomeSections()],
   footer: Component.Footer({
     links: {
       GitHub: "https://github.com/keymaker7",
@@ -16,16 +23,17 @@ export const sharedPageComponents: SharedLayout = {
 // components for pages that display a single page (e.g. a single note)
 export const defaultContentPageLayout: PageLayout = {
   beforeBody: [
+    exceptHome(Component.Breadcrumbs()),
     Component.ConditionalRender({
-      component: Component.Breadcrumbs(),
-      condition: (page) => page.fileData.slug !== "index",
+      component: Component.MobileOnly(Component.ProfileImage()),
+      condition: ({ fileData }) => fileData.slug === "index",
     }),
     Component.ArticleTitle(),
-    Component.ContentMeta(),
-    Component.TagList(),
+    exceptHome(Component.ContentMeta()),
+    exceptHome(Component.TagList()),
   ],
   left: [
-    Component.PageTitle(),
+    exceptHome(Component.PageTitle()),
     Component.ProfileImage(),
     Component.MobileOnly(Component.Spacer()),
     Component.Flex({
@@ -62,9 +70,9 @@ export const defaultContentPageLayout: PageLayout = {
     }),
   ],
   right: [
-    Component.Graph(),
-    Component.DesktopOnly(Component.TableOfContents()),
-    Component.Backlinks(),
+    exceptHome(Component.Graph()),
+    exceptHome(Component.DesktopOnly(Component.TableOfContents())),
+    exceptHome(Component.Backlinks()),
   ],
 }
 

@@ -42,3 +42,190 @@ footer {
   opacity: 0.7;
   font-size: 0.85rem;
 }
+
+body[data-slug="index"] .center {
+  .article-title {
+    margin: 0;
+    font-size: clamp(2rem, 3.5vw, 3rem);
+    line-height: 1.15;
+    letter-spacing: -0.035em;
+    word-break: keep-all;
+    overflow-wrap: anywhere;
+  }
+
+  > article > p {
+    margin: 1.25rem 0 3rem;
+    max-width: 38em;
+    font-size: 1.125rem;
+    line-height: 1.8;
+    word-break: keep-all;
+    overflow-wrap: anywhere;
+  }
+
+  > hr {
+    display: none;
+  }
+}
+
+// Keep the portrait out of the sticky mobile toolbar.
+.profile-image-wrapper.mobile-only {
+  display: none;
+}
+
+.home-sections {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 3rem;
+
+  h2,
+  h3,
+  p {
+    margin: 0;
+  }
+
+  h2,
+  h3,
+  p,
+  a.internal {
+    word-break: keep-all;
+    overflow-wrap: anywhere;
+  }
+
+  h2 {
+    font-size: 1rem;
+    color: var(--secondary);
+  }
+
+  a.internal {
+    background: none;
+    padding: 0;
+    line-height: inherit;
+
+    &:hover,
+    &:focus-visible {
+      color: var(--secondary);
+      text-decoration: underline;
+      text-underline-offset: 0.2em;
+    }
+  }
+
+  p {
+    line-height: 1.7;
+  }
+}
+
+.home-posts {
+  ul {
+    list-style: none;
+    padding: 0;
+    margin: 0.875rem 0 0;
+    border-bottom: 1px solid var(--lightgray);
+  }
+
+  li {
+    display: grid;
+    grid-template-columns: 6rem minmax(0, 1fr);
+    gap: 1rem;
+    padding: 1.5rem 0;
+    border-top: 1px solid var(--lightgray);
+  }
+
+  time {
+    color: var(--gray);
+    font-size: 0.875rem;
+    font-variant-numeric: tabular-nums;
+    line-height: 1.8rem;
+  }
+
+  h3 {
+    font-size: 1.25rem;
+    line-height: 1.45;
+    letter-spacing: -0.02em;
+
+    a.internal {
+      color: var(--dark);
+      font-weight: inherit;
+    }
+  }
+
+  p {
+    margin-top: 0.45rem;
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
+    overflow: hidden;
+  }
+
+  .home-all {
+    display: block;
+    width: fit-content;
+    margin: 1rem 0 0 auto;
+    font-size: 0.95rem;
+  }
+}
+
+.home-finance {
+  display: flex;
+  align-items: baseline;
+  gap: 1.5rem;
+  padding: 1.5rem 0;
+  border-block: 1px solid var(--lightgray);
+  font-size: 0.9rem;
+
+  h2 {
+    flex: none;
+    font-size: inherit;
+  }
+}
+
+@media (max-width: 800px) {
+  body[data-slug="index"] {
+    #quartz-body {
+      grid-template-columns: minmax(0, 1fr);
+    }
+
+    .page-header > .popover-hint {
+      display: flex;
+      align-items: center;
+      gap: 1.25rem;
+    }
+
+    .center .article-title {
+      font-size: clamp(1.75rem, 7.5vw, 2.5rem);
+    }
+
+    .page-header .profile-image-wrapper.mobile-only {
+      display: flex;
+      flex: none;
+      width: 6rem;
+      margin: 0;
+
+      img {
+        box-sizing: border-box;
+        margin: 0;
+        box-shadow: none;
+      }
+    }
+
+    .center > article > p {
+      font-size: 1.0625rem;
+      margin-bottom: 2.25rem;
+    }
+  }
+
+  .home-sections {
+    gap: 2.25rem;
+  }
+
+  .home-posts li,
+  .home-finance {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0.375rem;
+    padding: 1.25rem 0;
+  }
+
+  .home-posts time {
+    line-height: 1.4;
+  }
+}
